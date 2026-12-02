@@ -3,71 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1d4f91">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>TNGO SED</title>
 <style>
-:root{--azul:#1d4f91;--azul2:#2b6cb0;--agua:#e8f1fb;--tinta:#1f2937;--gris:#6b7280;--linea:#e5e7eb;--fondo:#f4f6fa;
-  --verde:#15803d;--verdeBg:#dcfce7;--rojo:#b91c1c;--rojoBg:#fee2e2;--ambar:#92400e;--ambarBg:#fef3c7}
+:root{--azul:#1d4f91;--azul2:#3a6aa8;--agua:#edf2f9;--tinta:#17202c;--gris:#5e6875;--gris2:#8a93a0;--linea:#e4e7ec;--fondo:#f6f7f9;
+  --verde:#1f7a45;--verdeBg:#e5f3ea;--rojo:#b42318;--rojoBg:#fdecea;--ambar:#8a4b0a;--ambarBg:#fcf1dc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--fondo);font-size:16px}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--fondo);font-size:16px;line-height:1.4}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .app{max-width:640px;margin:0 auto;min-height:100%;padding-bottom:84px}
-.barra{background:var(--azul);color:#fff;padding:14px 18px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
-.barra h1{margin:0;font-size:19px;flex:1}
-.barra .sub{font-size:12px;opacity:.8;font-weight:400;display:block}
-.barra button{background:rgba(255,255,255,.15);border:0;color:#fff;width:38px;height:38px;border-radius:10px;font-size:18px;cursor:pointer}
+/* barra superior */
+.barra{background:#fff;color:var(--tinta);border-bottom:1px solid var(--linea);padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+.barra h1{margin:0;font-size:17px;font-weight:700;flex:1;min-width:0;letter-spacing:.1px}
+.barra .sub{font-size:12.5px;color:var(--gris);font-weight:400;display:flex;align-items:center;gap:6px;margin-top:1px}
+.barra .sub::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gris2);flex:none}
+.barra .sub[data-e="ok"]::before{background:#22a35a}
+.barra .sub[data-e="sync"]::before,.barra .sub[data-e="pend"]::before{background:#d99a1e}
+.barra .sub[data-e="err"]::before,.barra .sub[data-e="off"]::before{background:var(--rojo)}
+.barra button{background:none;border:0;color:var(--tinta);width:40px;height:40px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.barra button:active{background:var(--fondo)}
+.barra button .ic{width:22px;height:22px}
+.marca{width:34px;height:34px;border-radius:9px;background:var(--azul);color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;flex:none}
 .vista{display:none;padding:16px}.vista.on{display:block}
+/* pestañas */
 .tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--linea);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
 .tabs div{display:flex;max-width:640px;width:100%}
-.tabs button{flex:1;background:none;border:0;padding:9px 0 10px;font:inherit;font-size:12px;color:var(--gris);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
-.tabs button .i{font-size:22px;line-height:1}
+.tabs button{flex:1;background:none;border:0;padding:10px 0 9px;font:inherit;font-size:11.5px;color:var(--gris2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.tabs button .ic{width:23px;height:23px}
 .tabs button.on{color:var(--azul);font-weight:600}
-.tabs .punto{position:absolute;top:5px;left:calc(50% + 8px);background:var(--rojo);color:#fff;font-size:10px;border-radius:99px;padding:1px 5px;font-weight:700}
-.tarjeta{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--linea);margin-bottom:14px}
-h2{font-size:17px;margin:0 0 10px}
-h3{font-size:14px;margin:16px 0 8px;color:var(--gris);text-transform:uppercase;letter-spacing:.4px}
+.tabs button.on::before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:2px;border-radius:2px;background:var(--azul)}
+.tabs .punto{position:absolute;top:5px;left:calc(50% + 7px);background:var(--rojo);color:#fff;font-size:10px;line-height:1;border-radius:99px;padding:3px 5px;font-weight:700}
+/* bloques */
+.tarjeta{background:#fff;border-radius:12px;padding:16px;border:1px solid var(--linea);margin-bottom:14px}
+.tarjeta.lista-t{padding:0 16px}
+h2{font-size:16px;margin:0 0 10px;font-weight:700}
+h3{font-size:12.5px;margin:20px 4px 8px;color:var(--gris);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
 .muted{color:var(--gris);font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--linea);background:#fff;color:var(--tinta);padding:11px 16px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--linea);background:#fff;color:var(--tinta);padding:10px 16px;border-radius:10px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:active{background:var(--fondo)}
 .btn.pri{background:var(--azul);border-color:var(--azul);color:#fff}
-.btn.grande{width:100%;padding:18px;font-size:19px;border-radius:16px}
-.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn.pri:active{background:#173f75}
+.btn.grande{width:100%;padding:15px;font-size:17px;border-radius:12px}
+.btn.sm{padding:7px 11px;font-size:14px;border-radius:9px}
+.btn.ico{padding:8px;width:38px;height:38px}
 .btn.peligro{color:var(--rojo)}
-.btn.verde{background:#25d366;border-color:#25d366;color:#fff}
+.btn.verde{background:#fff;border-color:#bfe3cc;color:var(--verde)}
 .fila{display:flex;gap:10px;align-items:center}
 .grow{flex:1;min-width:0}
-input,select{font:inherit;font-size:16px;padding:12px;border:1px solid #d1d5db;border-radius:12px;background:#fff;color:inherit;width:100%}
+input,select{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d5d9e0;border-radius:10px;background:#fff;color:inherit;width:100%}
 input:focus,select:focus{outline:2px solid var(--azul2);outline-offset:-1px;border-color:transparent}
-.hoy-num{font-size:56px;font-weight:800;color:var(--azul);line-height:1}
+.buscar{position:relative}
+.buscar>.ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--gris2);pointer-events:none;width:18px;height:18px}
+.buscar>input{padding-left:38px}
+/* hoy */
+.hoy-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.eti{font-size:14px;color:var(--gris)}.eti::first-letter{text-transform:uppercase}
+.hoy-num{font-size:52px;font-weight:700;color:var(--tinta);line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin-top:6px}
+.hoy-txt{font-size:15px;color:var(--gris);margin-top:4px}
+/* listas */
 .lista{list-style:none;margin:0;padding:0}
 .lista li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea)}
 .lista li:last-child{border-bottom:0}
-.av{width:40px;height:40px;border-radius:50%;background:var(--agua);color:var(--azul);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
-.av.f{background:#fce7f3;color:#9d174d}
+.av{width:38px;height:38px;border-radius:50%;background:#eef1f5;color:#3d4756;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
 .nom{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lista li.tap{cursor:pointer}
-.chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--agua);color:var(--azul)}
+.lista .chev{color:var(--gris2);width:18px;height:18px}
+.hora{font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--agua);color:var(--azul);white-space:nowrap}
 .chip.amb{background:var(--ambarBg);color:var(--ambar)}.chip.roj{background:var(--rojoBg);color:var(--rojo)}.chip.ver{background:var(--verdeBg);color:var(--verde)}
-.vacio{text-align:center;padding:30px 10px;color:var(--gris)}
-.vacio b{display:block;color:var(--tinta);margin-bottom:4px}
-.fab{position:fixed;right:max(18px,calc(50% - 302px));bottom:94px;background:var(--azul);color:#fff;border:0;border-radius:99px;padding:15px 20px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(29,79,145,.4);cursor:pointer;z-index:15}
-.seg{display:flex;background:#e9edf3;border-radius:12px;padding:3px}
-.seg button{flex:1;border:0;background:none;padding:8px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;color:var(--gris)}
-.seg button.on{background:#fff;color:var(--tinta);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.vacio{text-align:center;padding:28px 10px;color:var(--gris);font-size:14px}
+.vacio b{display:block;color:var(--tinta);margin-bottom:4px;font-size:15px}
+.fab{position:fixed;right:max(16px,calc(50% - 304px));bottom:92px;background:var(--azul);color:#fff;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:600;font-size:15px;box-shadow:0 4px 14px rgba(23,32,44,.18);cursor:pointer;z-index:15;display:flex;align-items:center;gap:8px}
+.seg{display:flex;background:#eceff3;border-radius:10px;padding:3px}
+.seg button{flex:1;border:0;background:none;padding:7px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;color:var(--gris)}
+.seg button.on{background:#fff;color:var(--tinta);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+/* resumen */
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px}
-.kpi b{display:block;font-size:26px;color:var(--azul)}
-.kpi span{font-size:12px;color:var(--gris)}
+.kpi{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;font-weight:700;color:var(--tinta);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--gris);line-height:1.25;display:block}
+.mes{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mes .grow{text-align:center;font-weight:700;font-size:17px}
 .barras{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px}
 .barras .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--gris)}
-.barras .b i{display:block;width:100%;max-width:34px;background:var(--azul2);border-radius:6px 6px 0 0;position:relative}
-.barras .b i em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:700;color:var(--tinta);font-size:12px}
+.barras .b i{display:block;width:100%;max-width:30px;background:var(--azul2);border-radius:4px 4px 0 0;position:relative}
+.barras .b i em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:600;color:var(--tinta);font-size:12px}
 .barras .b small{margin-top:4px}
-.dist div{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.dist div{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}
 .dist .l{width:92px;color:var(--gris)}
-.dist .t{flex:1;background:#eef2f7;border-radius:6px;height:14px;overflow:hidden}
+.dist .t{flex:1;background:#eef1f5;border-radius:4px;height:10px;overflow:hidden}
 .dist .t i{display:block;height:100%;background:var(--azul2)}
-.dist .v{width:30px;text-align:right;font-weight:600}
+.dist .v{width:30px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+/* ajustes: grupos de opciones */
+.grupo{background:#fff;border:1px solid var(--linea);border-radius:12px;overflow:hidden;margin-bottom:6px}
+.opcion{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;background:none;border:0;border-bottom:1px solid var(--linea);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.opcion:last-child{border-bottom:0}
+.opcion:active{background:var(--fondo)}
+.opcion>.ic{color:var(--azul);width:22px;height:22px}
+.opcion .txt{flex:1;min-width:0}
+.opcion .txt b{display:block;font-weight:600;font-size:15.5px}
+.opcion .txt small{display:block;color:var(--gris);font-size:13px;margin-top:2px}
+.opcion .chev{color:var(--gris2);width:18px;height:18px}
+.opcion.peligro,.opcion.peligro>.ic{color:var(--rojo)}
+.opcion.fija{cursor:default}.opcion.fija:active{background:none}
+.opcion input[type=date]{width:auto;max-width:138px;padding:7px 8px;font-size:14.5px}
 /* pantallas encima */
 .capa{position:fixed;inset:0;background:var(--fondo);z-index:40;display:none;overflow:auto}
 .capa.on{display:block}
@@ -76,33 +117,36 @@ input:focus,select:focus{outline:2px solid var(--azul2);outline-offset:-1px;bord
 /* escáner */
 #escaner{background:#000}
 #escaner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#escaner .marco{position:absolute;top:42%;left:50%;width:min(66vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
+#escaner .marco{position:absolute;top:42%;left:50%;width:min(66vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.4)}
 #escaner .arriba{position:absolute;top:0;left:0;right:0;padding:16px;padding-top:max(16px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;color:#fff}
-#escaner .conteo{background:rgba(0,0,0,.5);border-radius:99px;padding:8px 14px;font-weight:700}
-#escaner .aviso{position:absolute;left:12px;right:12px;bottom:max(20px,env(safe-area-inset-bottom));border-radius:18px;padding:18px;background:rgba(255,255,255,.95);min-height:96px;transition:background .15s}
-#escaner .aviso.ok{background:#16a34a;color:#fff}
-#escaner .aviso.rep{background:#f59e0b;color:#111}
-#escaner .aviso.err{background:#dc2626;color:#fff}
-#escaner .aviso .n{font-size:24px;font-weight:800;line-height:1.15}
-#escaner .aviso .d{font-size:15px;margin-top:4px;opacity:.95}
+#escaner .conteo{background:rgba(0,0,0,.55);border-radius:99px;padding:8px 14px;font-weight:600;font-variant-numeric:tabular-nums}
+#escaner .aviso{position:absolute;left:12px;right:12px;bottom:max(20px,env(safe-area-inset-bottom));border-radius:14px;padding:16px 18px;background:#fff;min-height:92px;transition:background .15s;display:flex;gap:14px;align-items:center}
+#escaner .aviso>.ic{width:34px;height:34px;stroke-width:2.2}
+#escaner .aviso.ok{background:#1f7a45;color:#fff}
+#escaner .aviso.rep{background:#e9a23b;color:#1a1204}
+#escaner .aviso.err{background:#b42318;color:#fff}
+#escaner .aviso .n{font-size:22px;font-weight:700;line-height:1.15}
+#escaner .aviso .d{font-size:15px;margin-top:4px;opacity:.92}
 /* formulario */
-.form label{display:block;font-size:14px;color:var(--gris);margin:12px 0 5px;font-weight:600}
+.form label{display:block;font-size:13.5px;color:var(--gris);margin:12px 0 5px;font-weight:600}
 .form .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .toggles{display:flex;flex-wrap:wrap;gap:8px}
-.toggles button{border:1px solid #d1d5db;background:#fff;border-radius:99px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
-.toggles button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.toggles button{border:1px solid #d5d9e0;background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--tinta)}
+.toggles button.on{background:var(--agua);border-color:var(--azul2);color:var(--azul);font-weight:600}
 /* ficha */
-.ficha-top{text-align:center;padding:8px 0 4px}
-.ficha-top .av{width:70px;height:70px;font-size:26px;margin:0 auto 8px}
-.ficha-top .n{font-size:22px;font-weight:800}
+.ficha-top{text-align:center;padding:8px 0 14px}
+.ficha-top .av{width:64px;height:64px;font-size:22px;margin:0 auto 10px}
+.ficha-top .n{font-size:21px;font-weight:700}
 .datos div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:15px}
 .datos div:last-child{border:0}
 .datos span{color:var(--gris)}
 .datos b{text-align:right;font-weight:600}
 .puntos{display:flex;flex-wrap:wrap;gap:5px}
-.puntos i{width:22px;height:22px;border-radius:6px;background:#eef2f7;display:block}
-.puntos i.si{background:#22c55e}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 18px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:90;max-width:90vw}
+.puntos i{width:20px;height:20px;border-radius:5px;background:#eef1f5;display:block}
+.puntos i.si{background:#2f9e62}
+.aviso-ficha{background:var(--ambarBg);border-color:#f1d7a6;color:var(--ambar);font-size:14.5px}
+.aviso-ficha a{color:inherit;font-weight:700}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#17202c;color:#fff;padding:11px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:90;max-width:90vw}
 .toast.on{opacity:1}
 /* carné */
 #printArea{display:none}
@@ -123,53 +167,85 @@ input:focus,select:focus{outline:2px solid var(--azul2);outline-offset:-1px;bord
 </style>
 </head>
 <body>
+<!-- iconos (trazos simples, estilo Lucide) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-hoy" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-ninos" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-resumen" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-3"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+  <symbol id="i-escanear" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx=".5"/><rect x="13" y="13" width="4" height="4" rx=".5"/><path d="M13 7h4v2M7 15v2h2"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-sig" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-carne" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></symbol>
+  <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-subir" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-hoja" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+  <symbol id="i-caja" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+  <symbol id="i-restaurar" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></symbol>
+  <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-repetido" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+</svg>
+
 <div class="app">
-  <div class="barra"><h1>TNGO SED<span class="sub" id="subtitulo">Pastoral Social · Asistencia</span></h1><button id="btnAjustes" title="Ajustes">⚙️</button></div>
+  <div class="barra"><div class="marca">TS</div><h1>TNGO SED<span class="sub" id="subtitulo">Pastoral Social · Asistencia</span></h1><button id="btnAjustes" title="Ajustes" aria-label="Ajustes"><svg class="ic"><use href="#i-ajustes"/></svg></button></div>
 
   <!-- HOY -->
   <section class="vista on" id="v-hoy">
-    <div class="tarjeta" style="text-align:center">
-      <div class="muted" id="hoyFecha"></div>
+    <div class="tarjeta">
+      <div class="eti" id="hoyFecha"></div>
       <div class="hoy-num" id="hoyNum">0</div>
-      <div class="muted" id="hoyTexto">niños han llegado</div>
-      <button class="btn pri grande" id="btnEscanear" style="margin-top:16px">📷 Escanear carnés</button>
-      <div style="position:relative;margin-top:12px">
+      <div class="hoy-txt" id="hoyTexto">niños han llegado</div>
+      <button class="btn pri grande" id="btnEscanear" style="margin-top:18px"><svg class="ic"><use href="#i-escanear"/></svg>Escanear carnés</button>
+      <div class="buscar" style="margin-top:10px">
+        <svg class="ic"><use href="#i-buscar"/></svg>
         <input type="search" id="buscarHoy" placeholder="¿Sin carné? Busque por nombre" autocomplete="off">
-        <div id="sugHoy" class="tarjeta" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;padding:4px 14px;z-index:5;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.12)"></div>
+        <div id="sugHoy" class="tarjeta" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;padding:0 14px;z-index:5;text-align:left;box-shadow:0 10px 30px rgba(23,32,44,.12)"></div>
       </div>
     </div>
     <h3>Llegaron hoy</h3>
-    <div class="tarjeta" style="padding:4px 16px"><ul class="lista" id="listaHoy"></ul></div>
+    <div class="tarjeta lista-t"><ul class="lista" id="listaHoy"></ul></div>
   </section>
 
   <!-- NIÑOS -->
   <section class="vista" id="v-ninos">
-    <input type="search" id="buscarNinos" placeholder="Buscar niño, acudiente o documento" style="margin-bottom:12px">
-    <div class="tarjeta" style="padding:4px 16px"><ul class="lista" id="listaNinos"></ul></div>
-    <button class="fab" id="btnNuevo">＋ Registrar niño</button>
+    <div class="buscar" style="margin-bottom:12px"><svg class="ic"><use href="#i-buscar"/></svg><input type="search" id="buscarNinos" placeholder="Buscar niño, acudiente o documento"></div>
+    <div class="tarjeta lista-t"><ul class="lista" id="listaNinos"></ul></div>
+    <button class="fab" id="btnNuevo"><svg class="ic"><use href="#i-mas"/></svg>Registrar niño</button>
   </section>
 
   <!-- ALERTAS -->
   <section class="vista" id="v-alertas">
+    <h3 style="margin-top:4px">Dejaron de venir</h3>
     <div class="tarjeta">
-      <h2>Niños que dejaron de venir</h2>
-      <div class="fila"><span class="muted grow">Faltaron a las últimas</span>
-        <div class="seg" id="segFaltas" style="width:170px"><button data-n="2">2</button><button data-n="3" class="on">3</button><button data-n="4">4</button></div></div>
-      <div class="muted" style="margin-top:4px">sesiones seguidas. Llame o escriba al acudiente.</div>
+      <div class="fila"><span class="grow" style="font-size:15px">Faltaron a las últimas</span>
+        <div class="seg" id="segFaltas" style="width:150px"><button data-n="2">2</button><button data-n="3" class="on">3</button><button data-n="4">4</button></div></div>
+      <div class="muted" style="margin-top:6px">sesiones seguidas. Llame o escriba al acudiente.</div>
     </div>
-    <div class="tarjeta" style="padding:4px 16px"><ul class="lista" id="listaAlertas"></ul></div>
+    <div class="tarjeta lista-t"><ul class="lista" id="listaAlertas"></ul></div>
     <h3>Cumpleaños de este mes</h3>
-    <div class="tarjeta" style="padding:4px 16px"><ul class="lista" id="listaCumple"></ul></div>
+    <div class="tarjeta lista-t"><ul class="lista" id="listaCumple"></ul></div>
     <h3>Fichas incompletas</h3>
-    <div class="tarjeta" style="padding:4px 16px"><ul class="lista" id="listaIncompletas"></ul></div>
+    <div class="tarjeta lista-t"><ul class="lista" id="listaIncompletas"></ul></div>
   </section>
 
   <!-- RESUMEN -->
   <section class="vista" id="v-resumen">
-    <div class="fila" style="margin-bottom:12px">
-      <button class="btn sm" id="mesAnt">‹</button>
-      <div class="grow" style="text-align:center;font-weight:700;font-size:18px" id="mesNombre"></div>
-      <button class="btn sm" id="mesSig">›</button>
+    <div class="mes">
+      <button class="btn ico" id="mesAnt" aria-label="Mes anterior"><svg class="ic"><use href="#i-atras"/></svg></button>
+      <div class="grow" id="mesNombre"></div>
+      <button class="btn ico" id="mesSig" aria-label="Mes siguiente"><svg class="ic"><use href="#i-sig"/></svg></button>
     </div>
     <div class="kpis">
       <div class="kpi"><b id="kSes">0</b><span>sesiones</span></div>
@@ -177,17 +253,18 @@ input:focus,select:focus{outline:2px solid var(--azul2);outline-offset:-1px;bord
       <div class="kpi"><b id="kUni">0</b><span>niños distintos</span></div>
     </div>
     <div class="tarjeta"><h2>Asistencia por sesión</h2><div class="barras" id="barras"></div></div>
-    <div class="tarjeta"><h2>Quiénes vinieron (por edad y sexo)</h2><div class="dist" id="dist"></div></div>
-    <div class="tarjeta" style="padding:4px 16px"><h2 style="margin:12px 0 4px">Asistencia de cada niño en el mes</h2><ul class="lista" id="listaMes"></ul></div>
-    <button class="btn grande" id="btnInforme">⬇️ Descargar informe del mes (Excel)</button>
+    <div class="tarjeta"><h2>Quiénes vinieron</h2><div class="muted" style="margin:-6px 0 8px">Por edad y sexo</div><div class="dist" id="dist"></div></div>
+    <h3>Asistencia de cada niño</h3>
+    <div class="tarjeta lista-t"><ul class="lista" id="listaMes"></ul></div>
+    <button class="btn grande" id="btnInforme"><svg class="ic"><use href="#i-bajar"/></svg>Descargar informe del mes</button>
   </section>
 </div>
 
 <nav class="tabs"><div id="tabs">
-  <button data-v="hoy" class="on"><span class="i">📷</span>Hoy</button>
-  <button data-v="ninos"><span class="i">👧</span>Niños</button>
-  <button data-v="alertas"><span class="i">🔔</span>Alertas<span class="punto" id="puntoAlertas" style="display:none"></span></button>
-  <button data-v="resumen"><span class="i">📊</span>Resumen</button>
+  <button data-v="hoy" class="on"><svg class="ic"><use href="#i-hoy"/></svg>Hoy</button>
+  <button data-v="ninos"><svg class="ic"><use href="#i-ninos"/></svg>Niños</button>
+  <button data-v="alertas"><svg class="ic"><use href="#i-alerta"/></svg>Alertas<span class="punto" id="puntoAlertas" style="display:none"></span></button>
+  <button data-v="resumen"><svg class="ic"><use href="#i-resumen"/></svg>Resumen</button>
 </div></nav>
 
 <!-- ESCÁNER -->
@@ -195,18 +272,18 @@ input:focus,select:focus{outline:2px solid var(--azul2);outline-offset:-1px;bord
   <video id="video" playsinline muted></video>
   <div class="marco"></div>
   <div class="arriba"><span class="conteo" id="escConteo">0 hoy</span><button class="btn sm" id="btnCerrarEsc">Listo</button></div>
-  <div class="aviso" id="aviso"><div class="n">Apunte al código QR del carné</div><div class="d">Se registra solo, uno tras otro.</div></div>
+  <div class="aviso" id="aviso"><div><div class="n">Apunte al código QR del carné</div><div class="d">Se registra solo, uno tras otro.</div></div></div>
 </div>
 
 <!-- FICHA -->
 <div class="capa" id="ficha">
-  <div class="barra"><button data-cerrar>‹</button><h1 id="fichaBarra">Ficha</h1><button id="btnEditar" title="Editar">✏️</button></div>
+  <div class="barra"><button data-cerrar aria-label="Volver"><svg class="ic"><use href="#i-atras"/></svg></button><h1 id="fichaBarra">Ficha</h1><button id="btnEditar" title="Editar" aria-label="Editar"><svg class="ic"><use href="#i-editar"/></svg></button></div>
   <div class="contenido" id="fichaCont"></div>
 </div>
 
 <!-- FORMULARIO -->
 <div class="capa" id="formulario">
-  <div class="barra"><button data-cerrar>‹</button><h1 id="formTitulo">Registrar niño</h1></div>
+  <div class="barra"><button data-cerrar aria-label="Volver"><svg class="ic"><use href="#i-atras"/></svg></button><h1 id="formTitulo">Registrar niño</h1></div>
   <div class="contenido">
     <form class="form" id="form" autocomplete="off">
       <div class="tarjeta">
@@ -242,21 +319,38 @@ input:focus,select:focus{outline:2px solid var(--azul2);outline-offset:-1px;bord
 
 <!-- AJUSTES -->
 <div class="capa" id="ajustes">
-  <div class="barra"><button data-cerrar>‹</button><h1>Ajustes</h1></div>
+  <div class="barra"><button data-cerrar aria-label="Volver"><svg class="ic"><use href="#i-atras"/></svg></button><h1>Ajustes</h1></div>
   <div class="contenido">
-    <div class="tarjeta"><h2>Imprimir carnés</h2><p class="muted">10 carnés por hoja carta, listos para recortar y plastificar.</p>
-      <button class="btn pri" id="btnImpNuevos">Imprimir los que no tienen carné</button> <button class="btn" id="btnImpTodos" style="margin-top:8px">Imprimir todos</button>
-      <p class="muted" id="estadoCarnes"></p></div>
-    <div class="tarjeta"><h2>Cargar niños desde el Excel</h2><p class="muted">Solo se hace una vez, al empezar: trae los niños de la hoja “Registro” para no escribirlos de nuevo.</p>
-      <label class="btn">📂 Elegir Excel<input type="file" id="fileXlsx" accept=".xlsx,.xls" hidden></label></div>
-    <div class="tarjeta"><h2>Descargar todo a Excel</h2><p class="muted">Todos los niños con sus datos y la asistencia de todas las fechas, para informes o respaldo.</p>
-      <button class="btn pri" id="btnExcelTodo">⬇️ Descargar todo a Excel</button></div>
-    <div class="tarjeta"><h2>Copia de seguridad</h2><p class="muted" id="estadoDatos"></p>
-      <button class="btn" id="btnBackup">💾 Guardar copia</button> <label class="btn" style="margin-top:8px">♻️ Restaurar copia<input type="file" id="fileBackup" accept=".json" hidden></label></div>
-    <div class="tarjeta"><h2>Corregir otra fecha</h2><p class="muted">Para registrar asistencia de un día que ya pasó.</p><input type="date" id="fechaManual"></div>
-    <div class="tarjeta" id="tarjetaCuenta" style="display:none"><h2>Cuenta</h2><p class="muted" id="estadoCuenta"></p>
-      <button class="btn" id="btnSincronizar">🔄 Actualizar ahora</button></div>
-    <button class="btn peligro" id="btnBorrarTodo">Borrar todos los datos de este equipo</button>
+    <h3 style="margin-top:4px">Carnés</h3>
+    <div class="grupo">
+      <button class="opcion" id="btnImpNuevos"><svg class="ic"><use href="#i-imprimir"/></svg><span class="txt"><b>Imprimir carnés pendientes</b><small id="estadoCarnes"></small></span><svg class="ic chev"><use href="#i-sig"/></svg></button>
+      <button class="opcion" id="btnImpTodos"><svg class="ic"><use href="#i-carne"/></svg><span class="txt"><b>Imprimir todos los carnés</b><small>10 por hoja carta, para recortar y plastificar</small></span><svg class="ic chev"><use href="#i-sig"/></svg></button>
+    </div>
+
+    <h3>Asistencia</h3>
+    <div class="grupo">
+      <label class="opcion"><svg class="ic"><use href="#i-calendario"/></svg><span class="txt"><b>Registrar otra fecha</b><small>Para un día que ya pasó</small></span><input type="date" id="fechaManual"></label>
+    </div>
+
+    <h3>Datos</h3>
+    <div class="grupo">
+      <button class="opcion" id="btnExcelTodo"><svg class="ic"><use href="#i-bajar"/></svg><span class="txt"><b>Descargar todo a Excel</b><small>Niños, datos y asistencia de todas las fechas</small></span><svg class="ic chev"><use href="#i-sig"/></svg></button>
+      <label class="opcion"><svg class="ic"><use href="#i-hoja"/></svg><span class="txt"><b>Cargar niños desde Excel</b><small>Solo al empezar: lee la hoja “Registro”</small></span><svg class="ic chev"><use href="#i-sig"/></svg><input type="file" id="fileXlsx" accept=".xlsx,.xls" hidden></label>
+      <button class="opcion" id="btnBackup"><svg class="ic"><use href="#i-caja"/></svg><span class="txt"><b>Guardar copia de seguridad</b><small id="estadoDatos"></small></span><svg class="ic chev"><use href="#i-sig"/></svg></button>
+      <label class="opcion"><svg class="ic"><use href="#i-restaurar"/></svg><span class="txt"><b>Restaurar una copia</b><small>Archivo .json guardado antes</small></span><svg class="ic chev"><use href="#i-sig"/></svg><input type="file" id="fileBackup" accept=".json" hidden></label>
+    </div>
+
+    <div id="tarjetaCuenta" style="display:none">
+      <h3>Cuenta</h3>
+      <div class="grupo">
+        <div class="opcion fija"><svg class="ic"><use href="#i-usuario"/></svg><span class="txt" id="estadoCuenta"></span></div>
+        <button class="opcion" id="btnSincronizar"><svg class="ic"><use href="#i-sync"/></svg><span class="txt"><b>Actualizar ahora</b></span></button>
+      </div>
+    </div>
+
+    <div class="grupo" style="margin-top:22px">
+      <button class="opcion peligro" id="btnBorrarTodo"><svg class="ic"><use href="#i-salir"/></svg><span class="txt"><b>Borrar todos los datos de este equipo</b></span></button>
+    </div>
   </div>
 </div>
 
@@ -264,7 +358,8 @@ input:focus,select:focus{outline:2px solid var(--azul2);outline-offset:-1px;bord
 <div class="capa" id="login">
   <div class="contenido" style="max-width:420px;padding-top:10vh">
     <div class="tarjeta">
-      <h2 style="font-size:24px;color:var(--azul)">TNGO SED</h2>
+      <div class="marca" style="width:44px;height:44px;font-size:16px;border-radius:11px;margin-bottom:14px">TS</div>
+      <h2 style="font-size:22px">TNGO SED</h2>
       <p class="muted">Entre con el correo y la contraseña del equipo. Solo se hace una vez en cada teléfono.</p>
       <form class="form" id="formLogin" autocomplete="on">
         <label>Correo</label><input type="email" name="email" required autocomplete="username">
@@ -12716,7 +12811,9 @@ const fCorta=iso=>{const d=new Date(iso+'T12:00');return `${d.getDate()} ${MES[d
 function edad(iso){if(!iso)return null;const n=new Date(iso+'T12:00'),h=new Date();let e=h.getFullYear()-n.getFullYear();if(h.getMonth()<n.getMonth()||(h.getMonth()===n.getMonth()&&h.getDate()<n.getDate()))e--;return e<0?null:e}
 const nino=c=>DB.ninos.find(x=>x.codigo===c);
 const iniciales=n=>String(n).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const av=c=>`<div class="av ${c.sexo==='F'?'f':''}">${esc(iniciales(c.nombre))}</div>`;
+const av=c=>`<div class="av">${esc(iniciales(c.nombre))}</div>`;
+const ic=(n,cl='')=>`<svg class="ic ${cl}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const CHEV=ic('sig','chev');
 const tok=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function filtrar(q,campos){const t=tok(q).split(/\s+/).filter(Boolean);return DB.ninos.filter(c=>{const h=tok(campos(c));return t.every(x=>h.includes(x))})}
 const sesiones=()=>Object.keys(DB.asis).filter(f=>Object.keys(DB.asis[f]).length).sort();
@@ -12847,13 +12944,14 @@ async function sincronizar(){
 }
 function pintarEstado(){
   const s=$('#subtitulo');if(!s)return;
-  if(!NUBE){s.textContent='Pastoral Social · Asistencia';return}
+  if(!NUBE){s.textContent='Pastoral Social · Asistencia';s.dataset.e='';return}
   const p=cola.length;
+  s.dataset.e=!sesion?'':estadoSync==='sync'?'sync':estadoSync==='off'?'off':estadoSync==='err'?'err':p?'pend':estadoSync==='ok'?'ok':'';
   s.textContent=!sesion?'Sin entrar':
     estadoSync==='sync'?'Actualizando…':
     estadoSync==='off'?`Sin internet${p?` · ${p} por enviar`:''}`:
     estadoSync==='err'?`No se pudo actualizar${p?` · ${p} por enviar`:''}`:
-    p?`${p} por enviar…`:'✓ Al día con el equipo';
+    p?`${p} por enviar…`:'Al día con el equipo';
 }
 function mostrarLogin(msg){if(!NUBE)return;$('#loginError').textContent=msg||'';abrir('login');pintarEstado()}
 $('#formLogin').addEventListener('submit',async e=>{
@@ -12922,8 +13020,8 @@ function renderHoy(){
   $('#hoyFecha').innerHTML=(fechaTrabajo?'<span class="chip amb">Corrigiendo otra fecha</span> ':'')+fLarga(f);
   $('#hoyNum').textContent=pres.length;
   $('#hoyTexto').textContent=pres.length===1?'niño ha llegado':'niños han llegado';
-  $('#listaHoy').innerHTML=pres.length?pres.map(c=>`<li>${av(c)}<div class="grow"><div class="nom">${esc(c.nombre)}</div><div class="muted">${a[c.codigo]}</div></div><button class="btn sm" data-quitar="${c.codigo}">Quitar</button></li>`).join('')
-    :`<li class="vacio" style="display:block">${DB.ninos.length?'<b>Todavía no ha llegado nadie</b>Toque “Escanear carnés” para empezar.':'<b>No hay niños registrados</b>Registre niños en la pestaña Niños, o cárguelos desde el Excel en ⚙️ Ajustes.'}</li>`;
+  $('#listaHoy').innerHTML=pres.length?pres.map(c=>`<li>${av(c)}<div class="grow"><div class="nom">${esc(c.nombre)}</div><div class="muted hora">Llegó a las ${a[c.codigo]}</div></div><button class="btn sm" data-quitar="${c.codigo}">Quitar</button></li>`).join('')
+    :`<li class="vacio" style="display:block">${DB.ninos.length?'<b>Todavía no ha llegado nadie</b>Toque “Escanear carnés” para empezar.':'<b>No hay niños registrados</b>Regístrelos en la pestaña Niños, o cárguelos desde el Excel en Ajustes.'}</li>`;
 }
 $('#listaHoy').addEventListener('click',e=>{const b=e.target.closest('[data-quitar]');if(!b)return;const c=nino(b.dataset.quitar);
   if(!confirm(`¿Quitar a ${c.nombre} de la asistencia de hoy?`))return;delete DB.asis[fechaActiva()][c.codigo];guardar();encolar({t:'delAsis',fecha:fechaActiva(),codigo:c.codigo});renderHoy()});
@@ -12933,7 +13031,7 @@ bh.addEventListener('input',()=>{const q=bh.value.trim();if(!q){sh.style.display
   sh.innerHTML=r.length?`<ul class="lista">${r.map(c=>`<li class="tap" data-c="${c.codigo}">${av(c)}<div class="grow"><div class="nom">${esc(c.nombre)}</div></div>${a[c.codigo]?'<span class="chip ver">ya llegó</span>':'<span class="chip">Marcar</span>'}</li>`).join('')}</ul>`:'<div class="vacio">No se encontró. Regístrelo en la pestaña Niños.</div>';
   sh.style.display='block'});
 sh.addEventListener('click',e=>{const li=e.target.closest('[data-c]');if(!li)return;const r=registrar(li.dataset.c);
-  toast(r.tipo==='ok'?`✓ ${r.c.nombre} registrado`:`${r.c.nombre} ya estaba registrado`);bh.value='';sh.style.display='none';renderHoy()});
+  toast(r.tipo==='ok'?`${r.c.nombre} registrado`:`${r.c.nombre} ya estaba registrado`);bh.value='';sh.style.display='none';renderHoy()});
 document.addEventListener('click',e=>{if(!e.target.closest('#sugHoy')&&e.target!==bh)sh.style.display='none'});
 
 /* ---------- ESCÁNER ---------- */
@@ -12959,12 +13057,13 @@ function leer(){
   const m=/\bTS-\d{1,5}\b/i.exec(r.data);const cod=m?m[0].toUpperCase():r.data.trim().slice(0,40);
   const t=Date.now();if(cod===ultimo.c&&t-ultimo.t<4000)return;ultimo={c:cod,t};
   const res=registrar(cod);
-  if(res.tipo==='ok'){const e=edad(res.c.fnac);const n=vecesQueVino(cod);avisar('ok','✓ '+res.c.nombre,`${e!=null?e+' años · ':''}${n===1?'¡Primera vez!':'Ha venido '+n+' veces'}`);pitar(880,.12);vibrar(60)}
+  if(res.tipo==='ok'){const e=edad(res.c.fnac);const n=vecesQueVino(cod);avisar('ok',res.c.nombre,`${e!=null?e+' años · ':''}${n===1?'¡Primera vez!':'Ha venido '+n+' veces'}`);pitar(880,.12);vibrar(60)}
   else if(res.tipo==='rep'){avisar('rep',res.c.nombre,`Ya estaba registrado hoy (${res.hora})`);pitar(520,.1)}
   else{avisar('err','Carné no reconocido','Este código no es de un niño registrado.');pitar(200,.35);vibrar([80,60,80])}
   actualizarConteo();
 }
-function avisar(tipo,n,d){const a=$('#aviso');a.className='aviso '+tipo;a.innerHTML=`<div class="n">${esc(n)}</div><div class="d">${esc(d)}</div>`}
+function avisar(tipo,n,d){const a=$('#aviso');a.className='aviso '+tipo;const i={ok:'ok',rep:'repetido',err:'error'}[tipo];
+  a.innerHTML=`${i?ic(i):''}<div><div class="n">${esc(n)}</div><div class="d">${esc(d)}</div></div>`}
 function actualizarConteo(){$('#escConteo').textContent=Object.keys(DB.asis[fechaActiva()]||{}).length+' hoy'}
 function pitar(fr,dur){try{const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.frequency.value=fr;g.gain.value=.2;o.start();o.stop(actx.currentTime+dur)}catch(e){}}
 const vibrar=p=>{if(navigator.vibrate)navigator.vibrate(p)};
@@ -12974,8 +13073,8 @@ $('#buscarNinos').addEventListener('input',renderNinos);
 function renderNinos(){
   const q=$('#buscarNinos').value;
   const l=(q?filtrar(q,c=>[c.nombre,c.codigo,c.doc,c.acudiente].join(' ')):DB.ninos.slice()).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
-  $('#listaNinos').innerHTML=l.length?l.map(c=>{const e=edad(c.fnac);return `<li class="tap" data-c="${c.codigo}">${av(c)}<div class="grow"><div class="nom">${esc(c.nombre)}</div><div class="muted">${e!=null?e+' años · ':''}${c.codigo}${faltaDato(c).length?' · <span class="chip amb">ficha incompleta</span>':''}</div></div><span class="muted">›</span></li>`}).join('')
-    :`<li class="vacio" style="display:block">${DB.ninos.length?'<b>Sin resultados</b>':'<b>Aún no hay niños</b>Toque “＋ Registrar niño”.'}</li>`;
+  $('#listaNinos').innerHTML=l.length?l.map(c=>{const e=edad(c.fnac);return `<li class="tap" data-c="${c.codigo}">${av(c)}<div class="grow"><div class="nom">${esc(c.nombre)}</div><div class="muted">${e!=null?e+' años · ':''}${c.codigo}${faltaDato(c).length?' · <span class="chip amb">ficha incompleta</span>':''}</div></div>${CHEV}</li>`}).join('')
+    :`<li class="vacio" style="display:block">${DB.ninos.length?'<b>Sin resultados</b>':'<b>Aún no hay niños</b>Toque “Registrar niño”.'}</li>`;
 }
 $('#listaNinos').addEventListener('click',e=>{const li=e.target.closest('[data-c]');if(li)abrirFicha(li.dataset.c)});
 let fichaCod=null;
@@ -12989,16 +13088,18 @@ function abrirFicha(cod){
   $('#fichaBarra').textContent=c.codigo;
   $('#fichaCont').innerHTML=`
     <div class="ficha-top">${av(c)}<div class="n">${esc(c.nombre)}</div><div class="muted">${e!=null?e+' años · ':''}${c.codigo}</div></div>
-    ${falt.length?`<div class="tarjeta" style="background:var(--ambarBg);border-color:#fcd34d">Falta: ${falt.join(', ')}. <a href="#" id="lnkCompletar">Completar</a></div>`:''}
-    <div class="tarjeta"><div class="fila"><div class="grow"><b style="font-size:28px;color:var(--azul)">${vino.length}</b> <span class="muted">veces ha venido</span><div class="muted">${ult?'Última vez: '+fLarga(ult):'Aún no ha venido'}</div></div></div>
-      ${ult10.length?`<div class="puntos" style="margin-top:10px" title="Últimas sesiones">${ult10.map(f=>`<i class="${DB.asis[f][cod]?'si':''}" title="${fd(f)}"></i>`).join('')}</div><div class="muted" style="font-size:12px;margin-top:4px">Últimas ${ult10.length} sesiones (verde = vino)</div>`:''}</div>
+    ${falt.length?`<div class="tarjeta aviso-ficha">Falta: ${falt.join(', ')}. <a href="#" id="lnkCompletar">Completar</a></div>`:''}
+    ${c.tel?`<div class="fila" style="margin-bottom:14px"><a class="btn grow" href="tel:${telLimpio(c.tel)}">${ic('tel')}Llamar</a><a class="btn verde grow" href="${waLink(c)}" target="_blank" rel="noopener">${ic('mensaje')}WhatsApp</a></div>`:''}
+    <div class="tarjeta"><div class="fila"><div class="grow"><b style="font-size:28px;font-variant-numeric:tabular-nums">${vino.length}</b> <span class="muted">${vino.length===1?'vez ha venido':'veces ha venido'}</span><div class="muted">${ult?'Última vez: '+fLarga(ult):'Aún no ha venido'}</div></div></div>
+      ${ult10.length?`<div class="puntos" style="margin-top:12px" title="Últimas sesiones">${ult10.map(f=>`<i class="${DB.asis[f][cod]?'si':''}" title="${fd(f)}"></i>`).join('')}</div><div class="muted" style="font-size:12.5px;margin-top:6px">Últimas ${ult10.length} sesiones · verde = vino</div>`:''}</div>
+    <h3>Datos</h3>
     <div class="tarjeta">
-      ${c.tel?`<div class="fila" style="margin-bottom:12px"><a class="btn grow" href="tel:${telLimpio(c.tel)}">📞 Llamar</a><a class="btn verde grow" href="${waLink(c)}" target="_blank" rel="noopener">WhatsApp</a></div>`:''}
       <div class="datos">${fila('Nacimiento',c.fnac&&fd(c.fnac))}${fila('Sexo',{F:'Niña',M:'Niño'}[c.sexo])}${fila('Documento',c.doc)}${fila('Grado',c.grado)}${fila('Colegio',c.institucion)}${fila('Dirección',c.direccion)}
       ${fila('Acudiente',c.acudiente&&(c.acudiente+(c.parentesco?' ('+c.parentesco+')':'')))}${fila('Teléfono',c.tel)}${fila('Doc. acudiente',c.docAcu)}
       ${fila('Sacramentos',sac)}${fila('En preparación',c.prep)}${fila('Ficha firmada',c.ficha==='Sí'?'Sí':'No')}</div></div>
-    <div class="tarjeta" style="text-align:center"><h2>Carné</h2><div style="overflow:auto">${carneHTML(c)}</div>
-      <button class="btn pri" style="margin-top:12px" id="btnImpUno">🖨️ Imprimir carné</button></div>`;
+    <h3>Carné</h3>
+    <div class="tarjeta" style="text-align:center"><div style="overflow:auto">${carneHTML(c)}</div>
+      <button class="btn pri" style="margin-top:14px" id="btnImpUno">${ic('imprimir')}Imprimir carné</button></div>`;
   $('#btnImpUno').onclick=()=>imprimir([cod]);
   const lc=$('#lnkCompletar');if(lc)lc.onclick=ev=>{ev.preventDefault();abrirForm(cod)};
   abrir('ficha');
@@ -13048,17 +13149,17 @@ function ausentes(n){
     const vino=ses.filter(f=>DB.asis[f][c.codigo]);return{c,ult:vino[vino.length-1]}}).sort((a,b)=>(a.ult||'').localeCompare(b.ult||''));
 }
 function contarAlertas(){const n=ausentes(3).length;const p=$('#puntoAlertas');p.style.display=n?'':'none';p.textContent=n}
-function contacto(c){return c.tel?`<a class="btn sm" href="tel:${telLimpio(c.tel)}">📞</a><a class="btn sm verde" href="${waLink(c)}" target="_blank" rel="noopener">WA</a>`:'<span class="chip amb">sin teléfono</span>'}
+function contacto(c){return c.tel?`<a class="btn ico" href="tel:${telLimpio(c.tel)}" aria-label="Llamar" title="Llamar">${ic('tel')}</a><a class="btn ico verde" href="${waLink(c)}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">${ic('mensaje')}</a>`:'<span class="chip amb">sin teléfono</span>'}
 function renderAlertas(){
   const ses=sesiones();const al=ausentes(nFaltas);
   $('#listaAlertas').innerHTML=ses.length<nFaltas?`<li class="vacio" style="display:block"><b>Aún no hay suficientes sesiones</b>Las alertas aparecen cuando haya al menos ${nFaltas} sesiones registradas (van ${ses.length}).</li>`
     :al.length?al.map(({c,ult})=>`<li>${av(c)}<div class="grow tap" data-c="${c.codigo}"><div class="nom">${esc(c.nombre)}</div><div class="muted">${ult?'Vino por última vez el '+fCorta(ult):'Nunca ha venido'}${c.acudiente?' · '+esc(c.acudiente.split(' ')[0]):''}</div></div>${contacto(c)}</li>`).join('')
-    :'<li class="vacio" style="display:block"><b>¡Nadie ha dejado de venir! 🎉</b></li>';
+    :'<li class="vacio" style="display:block"><b>Nadie ha dejado de venir</b>Todos vinieron al menos una vez en esas sesiones.</li>';
   const m=new Date().getMonth()+1;
   const cu=DB.ninos.filter(c=>c.fnac&&+c.fnac.slice(5,7)===m).sort((a,b)=>a.fnac.slice(8).localeCompare(b.fnac.slice(8)));
-  $('#listaCumple').innerHTML=cu.length?cu.map(c=>`<li class="tap" data-c="${c.codigo}">${av(c)}<div class="grow"><div class="nom">${esc(c.nombre)}</div><div class="muted">Cumple ${(edad(c.fnac)??0)+(c.fnac.slice(5)>hoyISO().slice(5)?1:0)} años</div></div><span class="chip">🎂 ${+c.fnac.slice(8)} ${MES[m-1].slice(0,3)}</span></li>`).join(''):'<li class="vacio" style="display:block">Nadie cumple años este mes.</li>';
+  $('#listaCumple').innerHTML=cu.length?cu.map(c=>`<li class="tap" data-c="${c.codigo}">${av(c)}<div class="grow"><div class="nom">${esc(c.nombre)}</div><div class="muted">Cumple ${(edad(c.fnac)??0)+(c.fnac.slice(5)>hoyISO().slice(5)?1:0)} años</div></div><span class="chip">${+c.fnac.slice(8)} ${MES[m-1].slice(0,3)}</span></li>`).join(''):'<li class="vacio" style="display:block">Nadie cumple años este mes.</li>';
   const inc=DB.ninos.filter(c=>faltaDato(c).length);
-  $('#listaIncompletas').innerHTML=inc.length?inc.map(c=>`<li class="tap" data-c="${c.codigo}">${av(c)}<div class="grow"><div class="nom">${esc(c.nombre)}</div><div class="muted">Falta: ${faltaDato(c).map(k=>({fnac:'nacimiento',doc:'documento',acudiente:'acudiente',tel:'teléfono'}[k])).join(', ')}</div></div><span class="muted">›</span></li>`).join(''):'<li class="vacio" style="display:block">Todas las fichas están completas.</li>';
+  $('#listaIncompletas').innerHTML=inc.length?inc.map(c=>`<li class="tap" data-c="${c.codigo}">${av(c)}<div class="grow"><div class="nom">${esc(c.nombre)}</div><div class="muted">Falta: ${faltaDato(c).map(k=>({fnac:'nacimiento',doc:'documento',acudiente:'acudiente',tel:'teléfono'}[k])).join(', ')}</div></div>${CHEV}</li>`).join(''):'<li class="vacio" style="display:block">Todas las fichas están completas.</li>';
 }
 $('#v-alertas').addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('[data-c]');if(li)abrirFicha(li.dataset.c)});
 
@@ -13103,12 +13204,12 @@ $('#btnInforme').addEventListener('click',()=>{
 $('#btnAjustes').addEventListener('click',()=>{renderAjustes();abrir('ajustes')});
 function renderAjustes(){
   const reg=Object.values(DB.asis).reduce((s,a)=>s+Object.keys(a).length,0);
-  $('#estadoDatos').innerHTML=NUBE?`En la app: <b>${DB.ninos.length}</b> niños, <b>${sesiones().length}</b> sesiones, <b>${reg}</b> asistencias. Los datos se guardan en la nube; la copia es un respaldo extra (una vez al mes).`
-    :`En este equipo: <b>${DB.ninos.length}</b> niños, <b>${sesiones().length}</b> sesiones, <b>${reg}</b> asistencias. Guarde una copia cada semana.`;
+  $('#estadoDatos').textContent=`${DB.ninos.length} niños · ${sesiones().length} sesiones · ${reg} asistencias`+(NUBE?'. Respaldo extra, una vez al mes':'. Guarde una cada semana');
   if(NUBE){$('#tarjetaCuenta').style.display='';
-    $('#estadoCuenta').innerHTML=`Conectado como <b>${esc(sesion?.email||'—')}</b>.<br>${cola.length?`<b>${cola.length}</b> cambios esperando internet para enviarse.`:'Todo enviado.'}${errorNube?`<br><span style="color:var(--rojo)">${esc(errorNube)}</span>`:''}`;
-    $('#btnBorrarTodo').textContent='Cerrar sesión en este equipo'}
-  $('#estadoCarnes').textContent=`${DB.ninos.filter(c=>!c.carne).length} niños aún sin carné impreso.`;
+    $('#estadoCuenta').innerHTML=`<b>${esc(sesion?.email||'—')}</b><small>${cola.length?`${cola.length} cambios esperando internet para enviarse`:'Todo enviado'}</small>${errorNube?`<small style="color:var(--rojo)">${esc(errorNube)}</small>`:''}`;
+    $('#btnBorrarTodo b').textContent='Cerrar sesión en este equipo'}
+  const sinC=DB.ninos.filter(c=>!c.carne).length;
+  $('#estadoCarnes').textContent=sinC?`${sinC} ${sinC===1?'niño':'niños'} aún sin carné impreso`:'Todos tienen carné impreso';
   $('#fechaManual').value=fechaTrabajo||'';
 }
 $('#btnExcelTodo').addEventListener('click',()=>{
