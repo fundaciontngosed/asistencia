@@ -13002,7 +13002,7 @@ function ir(v){vista=v;document.querySelectorAll('#tabs button').forEach(b=>b.cl
   document.querySelectorAll('.vista').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));render()}
 function render(){({hoy:renderHoy,ninos:renderNinos,alertas:renderAlertas,resumen:renderResumen})[vista]();contarAlertas()}
 const abrir=id=>{$('#'+id).classList.add('on');document.body.style.overflow='hidden'};
-const cerrar=id=>{$('#'+id).classList.remove('on');if(!document.querySelector('.capa.on'))document.body.style.overflow=''};
+const cerrar=id=>{$('#'+id).classList.remove('on');if(!document.querySelector('.capa.on')){document.body.style.overflow='';if(typeof recargarSiSePuede==='function')setTimeout(recargarSiSePuede,1500)}};
 document.querySelectorAll('[data-cerrar]').forEach(b=>b.addEventListener('click',()=>cerrar(b.closest('.capa').id)));
 
 /* ---------- HOY ---------- */
@@ -13285,6 +13285,22 @@ $('#fileXlsx').addEventListener('change',async e=>{const f=e.target.files[0];e.t
 
 render();pintarEstado();
 if(NUBE){if(sesion)sincronizar();else mostrarLogin()}
+/* ---------- versión nueva ----------
+   El navegador guarda la página hasta 10 min. Cada vez que se vuelve a la app (y cada 2 min)
+   se pregunta si hay una versión publicada más nueva; si la hay, se recarga sola
+   cuando no hay ninguna pantalla abierta (escáner, formulario, ficha...). */
+const VERSION='2026-12-02T22:38:33.714Z';
+let hayNueva=false;
+async function revisarVersion(){
+  if(!/^https?:/.test(location.protocol)||VERSION.startsWith('__'))return;
+  try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();
+    const m=/const VERSION='([^']+)'/.exec(t);if(m&&m[1]!==VERSION)hayNueva=true}catch(e){}
+  recargarSiSePuede();
+}
+function recargarSiSePuede(){if(hayNueva&&!document.querySelector('.capa.on')&&!cola.length)location.reload()}
+setInterval(revisarVersion,120000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')revisarVersion()});
+setTimeout(revisarVersion,3000);
 </script>
 </body>
 </html>
